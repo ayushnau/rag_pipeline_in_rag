@@ -1,0 +1,54 @@
+# ==========================================
+# Environment Variables & Secrets (CRITICAL)
+# ==========================================
+# Never commit your database passwords or API keys!
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Python Byte-compiled / optimized files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================================
+# SQLite Databases (If you ever switch from Postgres)
+# ==========================================
+*.db
+*.sqlite3
+*.sqlite
+
+# ==========================================
+# Logs and coverage
+# ==========================================
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# IDE / Editor files
+# ==========================================
+# VS Code (since you are using it in your screenshots)
+.vscode/
+# PyCharm / IntelliJ
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# macOS System Files
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride.gitignore
