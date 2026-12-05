@@ -11,41 +11,42 @@ from sqlalchemy import delete
 
 FILE_PATH = './ayush_nautiyal_resume.md'
 
-content = get_file_content(FILE_PATH)
-text_chunks, ids = get_chunk(content);
+if __name__ == "__main__":
+	content = get_file_content(FILE_PATH)
+	text_chunks, ids = get_chunk(content);
 
 
 
 # now i have chunks , i want to get the embeddings with the embed model and save to db using postgres model. 
 
-embeddings_list = [];
-for chunk in text_chunks:
-	embeddings = create_embeddings(chunk);
-	embeddings_list.append(embeddings);
+	embeddings_list = [];
+	for chunk in text_chunks:
+		embeddings = create_embeddings(chunk);
+		embeddings_list.append(embeddings);
 
 
-	# print(embeddings)
+		# print(embeddings)
 
-chunks = [{"id": ids[idx], "text": chunk, "source": FILE_PATH, "embedding": embeddings_list[idx]} for idx, chunk in enumerate(text_chunks)]
-
-
-# pprint(chunks[0]);
+	chunks = [{"id": ids[idx], "text": chunk, "source": FILE_PATH, "embedding": embeddings_list[idx]} for idx, chunk in enumerate(text_chunks)]
 
 
+	# pprint(chunks[0]);
 
 
-db = SessionLocal();
 
-try:
-	db.execute(delete(ChunkModel))
-	for chunk in chunks:
-		db_chunk = ChunkModel(
-				**chunk
-			)
-		db.add(db_chunk);
-	db.commit()
-finally:
-	db.close()
+
+	db = SessionLocal();
+
+	try:
+		db.execute(delete(ChunkModel))
+		for chunk in chunks:
+			db_chunk = ChunkModel(
+					**chunk
+				)
+			db.add(db_chunk);
+		db.commit()
+	finally:
+		db.close()
 
 
 
